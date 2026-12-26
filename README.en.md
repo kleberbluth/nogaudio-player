@@ -8,17 +8,17 @@
 
 # Nogaudio
 
-A free, open source music player for Android, for people who got tired of paying for streaming and started downloading their own music.
+Nogaudio is an offline music player for people who got tired of paying for streaming, with high prices that only keep climbing, too many ads and so many other things pushed onto their screen, and decided to go back to the good old habit of downloading their own songs. With a look and features based on the best-known apps, Nogaudio is perfect for anyone coming from them.
 
-The idea is to have the comfort of the big streaming apps, with the look and the way of using things you already know, without the bad parts: no ads, no monthly fee, no account, no tracking and no internet needed.
+Library, playlists, queue and player follow a familiar layout, comfortable from the first use.
 
-It adapts to you, not the other way around. From theme and colors to the player screen, from the mini player to the bottom bar, from lists to gestures, you can keep it quiet or change nearly the whole app.
+Customization goes from themes and colors to the player, mini player, bottom bar, lists and gestures. It can look subtle or completely different.
 
-There is plenty more on the way, such as other languages, a year-end recap you can share, more customization, widgets and an equalizer.
+Light and smooth, also made with simpler phones in mind. Free, open source, no ads, no account and no internet needed.
 
-Nogaudio does not download music, it plays what is on your phone. The interface is in Portuguese for now.
+Planned additions include other languages, a year recap, widgets and an equalizer.
 
-## Screenshots
+## Screens
 
 | Library | Now playing | Queue | Settings |
 | --- | --- | --- | --- |
@@ -26,20 +26,20 @@ Nogaudio does not download music, it plays what is on your phone. The interface 
 
 ## Download
 
-Download `Nogaudio.apk` from the [releases page](../../releases) and open it on your phone. Allow the installation if Android asks, then grant access to your music and pick the folders.
+The APK is on the [releases page](../../releases). After installing, just allow access to your music and pick the folders. Requires Android 5.1 or newer.
 
-Requires Android 5.1 or newer. So far it has been tested on Android 13.
+The songs need to be on the device, as the app does not download them. The interface is in Portuguese.
 
-## Build
+## Building
 
-The APK is built by GitHub Actions, so no Android Studio is needed: fork, open the Actions tab, run "Gerar APK" and download the artifact. To sign it with your own key, add the `NOGAUDIO_KEYSTORE` (base64, alias `nogaudio`) and `NOGAUDIO_KEYSTORE_PASSWORD` secrets. Without them it is a debug build.
-
-The interface lives in `www`, the Java code in `native` and the Android project tweaks in `scripts`.
+The APK is built by GitHub Actions, in the "Gerar APK" workflow. To sign with your own key, set the `NOGAUDIO_KEYSTORE` (base64, alias `nogaudio`) and `NOGAUDIO_KEYSTORE_PASSWORD` secrets.
 
 ## Contact
 
-Found a bug or have an idea? Open an [issue](../../issues).
+Bugs and ideas are welcome in the [issues](../../issues).
 
 ## License
 
-[GPL-3.0](LICENSE), Kleber A., 2026. Uses [Capacitor](https://github.com/ionic-team/capacitor) (MIT), [Material Icons](https://github.com/google/material-design-icons) and AndroidX (Apache 2.0).
+[GPL-3.0](LICENSE), Kleber A. A personal project, made in spare time.
+
+Uses [Capacitor](https://github.com/ionic-team/capacitor) (MIT), [Material Icons](https://github.com/google/material-design-icons) and AndroidX (Apache 2.0).
