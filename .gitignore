@@ -1,0 +1,7 @@
+node_modules/
+android/
+*.apk
+*.jks
+*.keystore
+chave*
+ferramentas/previa/previa-player.html
