@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0e0e0e">
+<title>Nogaudio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+(function(){
+  function show(m){
+    var d=document.getElementById('dbg');
+    if(!d){d=document.createElement('pre');d.id='dbg';
+      d.style.cssText='position:fixed;z-index:99;left:0;right:0;top:0;background:#400;color:#fff;font-size:12px;padding:10px;margin:0;white-space:pre-wrap';
+      document.body.appendChild(d);
+      d.textContent='Erro no app (me mande este texto):\n'+(navigator.userAgent.match(/Chrome\/[\d.]+/)||['?'])[0]+'\n';}
+    d.textContent+=m+'\n';
+  }
+  window.addEventListener('error',function(e){show((e.message||'erro')+' ['+String(e.filename||'').split('/').pop()+':'+e.lineno+']');});
+  window.addEventListener('unhandledrejection',function(e){show('promessa: '+((e.reason&&e.reason.message)||e.reason));});
+})();
+</script>
+<div id="app">
+  <main id="main"><div style="padding:60px 20px;color:#888;text-align:center">Carregando...</div></main>
+
+  <div id="mini" class="hide">
+    <div class="cov" id="mcov"></div>
+    <div class="rt"><div class="t1" id="mt"></div><div class="t2" id="ma"></div></div>
+    <button class="ib" id="mprev"></button>
+    <button class="ib" id="mplay"></button>
+    <button class="ib" id="mnext"></button>
+    <div class="mbar"><i id="mfill"></i></div>
+  </div>
+
+  <nav class="nav">
+    <button data-tab="lib"></button>
+    <button data-tab="se"></button>
+    <button data-tab="pl"></button>
+    <button data-tab="fo"></button>
+  </nav>
+
+  <section id="full">
+    <div id="fbg"></div>
+    <header class="ftop">
+      <button class="ib" id="fclose"></button>
+      <div class="fnow">TOCANDO AGORA</div>
+      <button class="ib" id="fmore"></button>
+    </header>
+    <div class="fart"><div class="fstrip" id="fstrip"><div class="cov" id="fprevc"></div><div class="cov" id="fcov"></div><div class="cov" id="fnextc"></div></div></div>
+    <div class="finfo"><div class="ftext"><div class="ft" id="ft"></div><div class="fa" id="fa"></div></div><button class="ib" id="fheart"></button></div>
+    <div class="fseek">
+      <div class="seekbox"><input type="range" id="fseek" min="0" max="1" value="0"></div>
+      <div class="times"><span id="fpos">0:00</span><span id="fdur">0:00</span></div>
+    </div>
+    <div class="fctl">
+      <button class="ib" id="fshuf"></button>
+      <button class="ib" id="fprev"></button>
+      <button class="ib" id="fplay"></button>
+      <button class="ib" id="fnext"></button>
+      <button class="ib" id="frep"></button>
+    </div>
+    <div class="fextra">
+      <button id="fsleep"></button>
+      <button id="fqueue"></button>
+    </div>
+  </section>
+
+  <div id="sheetwrap" class="hide"><div class="back"></div><div id="panel"></div></div>
+  <div id="viewer" class="hide"><img id="vimg" alt=""><button class="ib" id="vsave" aria-label="Salvar capa"></button></div>
+  <div id="selbar" class="hide"><button class="ib" data-sel="close" aria-label="Cancelar">×</button><span id="selcount"></span><button data-sel="all">Tudo</button><button data-sel="queue">Fila</button><button data-sel="pl">Playlist</button></div>
+  <div id="pull" aria-hidden="true"></div>
+  <div id="toast"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
