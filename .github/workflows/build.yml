@@ -1,0 +1,107 @@
+name: Gerar APK
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publicar:
+        description: Publicar em Releases
+        type: boolean
+        default: false
+      previa:
+        description: Marcar como pré-release
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      versao: ${{ steps.versao.outputs.versao }}
+      assinado: ${{ steps.apk.outputs.assinado }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Ler a versao
+        id: versao
+        run: echo "versao=$(sed -n "s/.*const VERSION = '\([0-9.]*\)'.*/\1/p" www/app.js)" >> "$GITHUB_OUTPUT"
+
+      - name: Instalar dependencias
+        run: npm install
+
+      - name: Criar projeto Android
+        run: npx cap add android
+
+      - name: Aplicar ajustes do player
+        run: python3 scripts/patch_android.py
+
+      - name: Sincronizar
+        run: npx cap sync android
+
+      - name: Preparar a chave
+        env:
+          CHAVE: ${{ secrets.NOGAUDIO_KEYSTORE }}
+        run: |
+          if [ -n "$CHAVE" ]; then
+            echo "$CHAVE" | base64 -d > "$RUNNER_TEMP/nogaudio.jks"
+            echo "NOGAUDIO_KEYSTORE_FILE=$RUNNER_TEMP/nogaudio.jks" >> "$GITHUB_ENV"
+          fi
+
+      - name: Compilar APK
+        id: apk
+        env:
+          NOGAUDIO_KEYSTORE_PASSWORD: ${{ secrets.NOGAUDIO_KEYSTORE_PASSWORD }}
+        run: |
+          cd android
+          chmod +x gradlew
+          if [ -n "$NOGAUDIO_KEYSTORE_FILE" ]; then
+            ./gradlew assembleRelease
+            cp app/build/outputs/apk/release/app-release.apk ../Nogaudio.apk
+            echo "assinado=sim" >> "$GITHUB_OUTPUT"
+          else
+            ./gradlew assembleDebug
+            cp app/build/outputs/apk/debug/app-debug.apk ../Nogaudio.apk
+            echo "assinado=nao" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Guardar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nogaudio
+          path: Nogaudio.apk
+
+  publicar:
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && inputs.publicar && needs.build.outputs.assinado == 'sim'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nogaudio
+
+      - name: Criar a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSAO: ${{ needs.build.outputs.versao }}
+          PREVIA: ${{ inputs.previa }}
+        run: |
+          TIPO=""
+          if [ "$PREVIA" = "true" ]; then TIPO="--prerelease"; fi
+          SOMA=$(sha256sum Nogaudio.apk | cut -d' ' -f1)
+          gh release create "v$VERSAO" Nogaudio.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Nogaudio $VERSAO" --notes "Baixe o Nogaudio.apk e instale no Android. SHA-256: $SOMA" --generate-notes $TIPO
