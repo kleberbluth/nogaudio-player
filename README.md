@@ -30,6 +30,19 @@ O APK está na página de [versões](../../releases). Depois de instalar, basta 
 
 As músicas precisam estar no aparelho, pois o app não faz downloads. Disponível em português.
 
+### Como instalar
+
+O aviso do Android é comum em apps de fora da Play Store. O Nogaudio é seguro e de código aberto. Não baixe de nenhum lugar fora do repositório oficial.
+
+1. Baixe o APK na página de [versões](../../releases), em **Assets**.
+2. Abra o arquivo. Se o Android pedir, permita que o navegador instale apps.
+3. No aviso do **Play Protect**, toque em **Verificar app** (recomendado) e aguarde. Se preferir pular, toque em **Mais detalhes** e depois em **Instalar sem análise**.
+4. Abra o app e libere o acesso às músicas.
+
+| Recomendado: Verificar app | Ou: Mais detalhes | Depois: Instalar sem análise |
+| --- | --- | --- |
+| <img src="docs/imagens/instalar-verificar.png" alt="Botão Verificar app" width="220"> | <img src="docs/imagens/instalar-1.png" alt="Botão Mais detalhes" width="220"> | <img src="docs/imagens/instalar-2.png" alt="Opção Instalar sem análise" width="220"> |
+
 ## Compilar
 
 O APK é gerado pelo GitHub Actions, no fluxo "Gerar APK". Para assinar com chave própria, são usados os segredos `NOGAUDIO_KEYSTORE` (base64, apelido `nogaudio`) e `NOGAUDIO_KEYSTORE_PASSWORD`.
